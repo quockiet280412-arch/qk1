@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Math - Two Champions</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    color: white;
+    background:
+        radial-gradient(circle at 50% 50%, #183c61, #091b35 60%, #030a19);
+}
+
+/* NỀN CÔNG THỨC TOÁN */
+.math-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.math-symbol {
+    position: absolute;
+    color: rgba(238, 204, 132, 0.28);
+    font-style: italic;
+    white-space: nowrap;
+    animation: mathFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes mathFloat {
+    from {
+        transform: translateY(15px) rotate(-5deg);
+        opacity: 0.15;
+    }
+    to {
+        transform: translateY(-35px) rotate(5deg);
+        opacity: 0.65;
+    }
+}
+
+/* ĐƯỜNG LƯỚI TOẠ ĐỘ */
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image:
+        linear-gradient(#8eb5d9 1px, transparent 1px),
+        linear-gradient(90deg, #8eb5d9 1px, transparent 1px);
+    background-size: 45px 45px;
+    z-index: 0;
+}
+
+/* CÁC MÀN HÌNH */
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 15px 60px;
+    position: relative;
+    z-index: 2;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* THIỆP ĐẦU */
+.small-title {
+    color: #e9d8aa;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 12px gold;
+    text-align: center;
+}
+
+.envelope {
+    width: min(390px, 92vw);
+    padding: 35px 20px;
+    text-align: center;
+    border: 2px solid #d9b66f;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #173452, #06152c);
+    box-shadow: 0 0 35px #e5c77b55,
+                inset 0 0 30px #e9c87922;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 50px #e8ce91aa;
+}
+
+.greeting {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-style: italic;
+    color: #f6d991;
+    font-size: clamp(27px, 7vw, 38px);
+    line-height: 1.5;
+    margin: 20px 0;
+    text-shadow: 0 0 15px #e9bd66;
+}
+
+.tap {
+    color: #ffdfa0;
+    margin-top: 25px;
+    font-size: 14px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.35; }
+}
+
+/* TIÊU ĐỀ */
+.main-title {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-style: italic;
+    font-size: clamp(30px, 6vw, 45px);
+    color: #ffe5a2;
+    text-shadow: 0 0 15px gold, 0 0 30px #d9a83e;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #d8e5f5;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+/* KHU VỰC HAI CÂY */
+.trees {
+    width: min(1050px, 100%);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+.tree-card {
+    text-align: center;
+    padding: 22px 8px;
+    border: 1px solid #c6a76c77;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #102c49aa, #07172dcc);
+    box-shadow: 0 0 25px #d8b66b22;
+}
+
+.tree-name {
+    color: #f7df9f;
+    font-size: clamp(13px, 2.5vw, 19px);
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+/* CÂY THÔNG */
+.star {
+    color: #ffe66e;
+    font-size: 40px;
+    text-shadow: 0 0 12px gold, 0 0 35px gold;
+    animation: starGlow 1.5s infinite alternate;
+}
+
+@keyframes starGlow {
+    from { transform: scale(0.9) rotate(-8deg); }
+    to { transform: scale(1.2) rotate(8deg); }
+}
+
+.tree-line {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-style: italic;
+    font-weight: bold;
+    color: #f8e6ad;
+    font-size: clamp(12px, 2.5vw, 19px);
+    line-height: 1.25;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    text-shadow: 0 0 7px #ffe7a1, 0 0 15px #e2b64d;
+    opacity: 0;
+    animation: grow 0.6s ease forwards;
+}
+
+@keyframes grow {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.lights {
+    color: #ffdf72;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin: 5px;
+    animation: blink 1s infinite alternate;
+}
+
+/* GỐC CÂY GỖ */
+.trunk {
+    width: 55px;
+    height: 55px;
+    margin: 8px auto;
+    border: 3px solid #bd8954;
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+        90deg,
+        #66351b,
+        #a66a38 8px,
+        #71401f 16px
+    );
+    box-shadow: 0 5px 15px #0008;
+}
+
+.tree-caption {
+    color: #ffe3a1;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+/* NÚT */
+.button {
+    padding: 13px 22px;
+    margin: 12px 5px;
+    border: 1px solid #e5c783;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ad7d36, #f7dfa0);
+    color: #263047;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px #f5d68a66;
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px gold;
+}
+
+/* THIỆP LỜI CHÚC */
+.letter {
+    width: min(520px, 94vw);
+    padding: 32px 25px;
+    background: linear-gradient(145deg, #fff9e9, #f0dfbd);
+    color: #59442e;
+    border: 4px double #bb9255;
+    border-radius: 8px;
+    box-shadow: 0 0 35px #f0d8a977;
+    text-align: center;
+    animation: appear 0.8s ease;
+}
+
+.letter h2 {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-style: italic;
+    color: #96672f;
+    font-size: 32px;
+    margin: 18px 0;
+}
+
+.letter p {
+    font-size: 15px;
+    line-height: 1.85;
+    text-align: left;
+    margin-top: 15px;
+}
+
+.letter ul {
+    text-align: left;
+    padding-left: 22px;
+    line-height: 2;
+    margin-top: 10px;
+}
+
+.signature {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-style: italic;
+    color: #996c39;
+    font-size: 27px;
+    text-align: right;
+    margin-top: 25px;
+}
+
+.footer {
+    color: #f5dfad;
+    font-size: 13px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .trees {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+    }
+
+    .tree-line {
+        font-size: 18px;
+    }
+
+    .screen {
+        padding-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- CÔNG THỨC TOÁN BAY TRONG NỀN -->
+<div class="math-background">
+
+    <span class="math-symbol" style="top:8%;left:5%;font-size:30px">π</span>
+    <span class="math-symbol" style="top:20%;left:75%;font-size:35px">∞</span>
+    <span class="math-symbol" style="top:38%;left:5%;font-size:20px">∑ x²</span>
+    <span class="math-symbol" style="top:65%;left:80%;font-size:25px">√x</span>
+    <span class="math-symbol" style="top:82%;left:12%;font-size:18px">a²+b²=c²</span>
+    <span class="math-symbol" style="top:12%;left:43%;font-size:25px">f(x)</span>
+    <span class="math-symbol" style="top:72%;left:55%;font-size:22px">∫ f(x)dx</span>
+    <span class="math-symbol" style="top:48%;left:90%;font-size:35px">Δ</span>
+    <span class="math-symbol" style="top:91%;left:45%;font-size:22px">x → ∞</span>
+    <span class="math-symbol" style="top:32%;left:48%;font-size:20px">√(a+b)</span>
+    <span class="math-symbol" style="top:55%;left:25%;font-size:23px">lim x→∞</span>
+    <span class="math-symbol" style="top:5%;left:88%;font-size:20px">sin x</span>
+    <span class="math-symbol" style="top:88%;left:85%;font-size:22px">cos x</span>
+
+</div>
+
+
+<!-- MÀN HÌNH ĐẦU -->
+<section class="screen active" id="home">
+
+    <div class="small-title">✧ CHRISTMAS MATH GIFT ✧</div>
+
+    <div class="envelope" onclick="openTrees()">
+
+        <div style="font-size:35px">🎄 ✦ ∞ ✦ 🎄</div>
+
+        <div class="greeting">
+            Nguyễn Quốc Kiệt<br>
+            gửi đến hai bạn
+        </div>
+
+        <p>Two little Christmas gifts</p>
+
+        <div class="tap">
+            ✧ Chạm vào thiệp để mở ✧
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Merry Christmas • 2026
+    </div>
+
+</section>
+
+
+<!-- MÀN HÌNH HAI CÂY THÔNG -->
+<section class="screen" id="treeScreen">
+
+    <div class="main-title">Christmas Math World</div>
+
+    <div class="subtitle">
+        ✧ TWO MINDS • TWO DREAMS • ONE CHRISTMAS ✧
+    </div>
+
+    <div class="trees">
+
+        <!-- CÂY THỨ NHẤT -->
+        <div class="tree-card">
+
+            <div class="tree-name">✧ NGUYỄN TUẤN TRƯƠNG ✧</div>
+
+            <div class="star">★</div>
+
+            <div class="lights">✦ ✧ ✦ ✧</div>
+
+            <div id="tree1"></div>
+
+            <div class="lights">✧ ✦ ✧ ✦</div>
+
+            <div class="trunk"></div>
+
+            <div class="tree-caption">MERRY CHRISTMAS</div>
+
+            <button class="button" onclick="openLetter('truong')">
+                ✉ Thiệp của Trương
+            </button>
+
+        </div>
+
+
+        <!-- CÂY THỨ HAI -->
+        <div class="tree-card">
+
+            <div class="tree-name">✧ NGUYỄN TUẤN DƯƠNG ✧</div>
+
+            <div class="star">★</div>
+
+            <div class="lights">✦ ✧ ✦ ✧</div>
+
+            <div id="tree2"></div>
+
+            <div class="lights">✧ ✦ ✧ ✦</div>
+
+            <div class="trunk"></div>
+
+            <div class="tree-caption">MERRY CHRISTMAS</div>
+
+            <button class="button" onclick="openLetter('duong')">
+                ✉ Thiệp của Dương
+            </button>
+
+        </div>
+
+    </div>
+
+    <button class="button" onclick="goHome()">
+        ↶ Quay lại thiệp đầu
+    </button>
+
+</section>
+
+
+<!-- LỜI CHÚC TRƯƠNG -->
+<section class="screen" id="truongScreen">
+
+    <div class="letter">
+
+        <div style="font-size:30px">❄ ✧ 🎄 ✧ ❄</div>
+
+        <h2>Merry Christmas! 🎄</h2>
+
+        <p>
+            Chúc ông một mùa Giáng Sinh thật ấm áp,
+            vui vẻ và tràn ngập những điều may mắn.
+        </p>
+
+        <p>
+            Chúc cho mùa đông này đủ ấm để xua tan
+            những ngày ôn thi căng thẳng, đủ niềm vui
+            để tiếp thêm động lực và đủ may mắn để
+            mọi bài toán đều tìm được lời giải.
+        </p>
+
+        <p>
+            Mong rằng kiến thức của ông luôn tiến đến
+            vô cực, áp lực ôn thi dần tiến về 0,
+            còn xác suất đạt giải HSG thì luôn bằng 100%.
+        </p>
+
+        <p>
+            Chúc ông không chỉ chinh phục được những
+            bài toán khó mà còn chinh phục được những
+            mục tiêu mình đã đặt ra.
+        </p>
+
+        <p style="font-weight:bold">
+            Noel vui vẻ nhé, chiến thần Toán học! 🎅🏻
+        </p>
+
+        <div class="signature">Nguyễn Quốc Kiệt</div>
+
+    </div>
+
+    <button class="button" onclick="backTrees()">
+        ↶ Quay lại hai cây thông
+    </button>
+
+</section>
+
+
+<!-- LỜI CHÚC DƯƠNG -->
+<section class="screen" id="duongScreen">
+
+    <div class="letter">
+
+        <div style="font-size:30px">❄ ✧ 🎄 ✧ ❄</div>
+
+        <h2>🎄 MERRY CHRISTMAS!</h2>
+
+        <p>
+            Nếu cuộc đời là một bài toán, mong ông
+            luôn tìm được lời giải cho những điều
+            mình trăn trở.
+        </p>
+
+        <p>
+            Nếu thành công là một ẩn số, mong ông
+            sớm tìm ra giá trị của nó.
+        </p>
+
+        <p>
+            Nếu khó khăn là những phương trình phức tạp,
+            mong ông luôn đủ kiên nhẫn để biến chúng
+            thành những đáp án đơn giản.
+        </p>
+
+        <p style="font-weight:bold">
+            Giáng Sinh này, chúc ông:
+        </p>
+
+        <ul>
+            <li>Niềm vui tăng không giới hạn.</li>
+            <li>Nỗi buồn tiến dần về 0.</li>
+            <li>May mắn luôn là hằng số dương.</li>
+            <li>Kiến thức ngày càng tiến đến vô cực.</li>
+            <li>Và xác suất đạt được mục tiêu luôn bằng 100%.</li>
+        </ul>
+
+        <p>
+            Đặc biệt, chúc ông đủ bản lĩnh để giải được
+            những bài toán khó nhất, nhưng đừng quên
+            dành thời gian tận hưởng những điều đẹp đẽ
+            ngoài trang giấy.
+        </p>
+
+        <p style="font-weight:bold">
+            Merry Christmas, future Math champion! 🎅
+        </p>
+
+        <div class="signature">Nguyễn Quốc Kiệt</div>
+
+    </div>
+
+    <button class="button" onclick="backTrees()">
+        ↶ Quay lại hai cây thông
+    </button>
+
+</section>
+
+
+<script>
+
+// CÔNG THỨC TOÁN CHUYỂN ĐỘNG
+let formulas = [
+    "n","ng","ngu","nguy","nguye","nguyen",
+    "nguyen t","nguyen tu","nguyen tua",
+    "nguyen tuan","nguyen tuan t",
+    "nguyen tuan tr","nguyen tuan tru",
+    "nguyen tuan truo","nguyen tuan truon",
+    "nguyen tuan truong"
+];
+
+let duongNames = [
+    "n","ng","ngu","nguy","nguye","nguyen",
+    "nguyen t","nguyen tu","nguyen tua",
+    "nguyen tuan","nguyen tuan d",
+    "nguyen tuan du","nguyen tuan duo",
+    "nguyen tuan duon","nguyen tuan duong"
+];
+
+
+// TẠO CÂY THÔNG
+function createTree(id, names) {
+
+    let tree = document.getElementById(id);
+
+    tree.innerHTML = "";
+
+    names.forEach((name, index) => {
+
+        let line = document.createElement("div");
+
+        line.className = "tree-line";
+        line.innerText = name;
+
+        line.style.animationDelay = (index * 0.18) + "s";
+
+        tree.appendChild(line);
+
+    });
+
+}
+
+
+// MỞ HAI CÂY
+function openTrees() {
+
+    createTree("tree1", formulas);
+    createTree("tree2", duongNames);
+
+    showScreen("treeScreen");
+
+}
+
+
+// CHUYỂN MÀN HÌNH
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+}
+
+
+// MỞ THIỆP RIÊNG
+function openLetter(person) {
+
+    if (person === "truong") {
+        showScreen("truongScreen");
+    }
+
+    if (person === "duong") {
+        showScreen("duongScreen");
+    }
+
+}
+
+
+// QUAY LẠI
+function backTrees() {
+    showScreen("treeScreen");
+}
+
+function goHome() {
+    showScreen("home");
+}
+
+</script>
+
+</body>
+</html>
