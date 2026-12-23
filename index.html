@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas - Tuan Hao</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: radial-gradient(circle at center, #25205b, #090d24 80%);
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* BACKGROUND GAME VA BIDA */
+.gaming {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.formula {
+    position: absolute;
+    color: rgba(143, 167, 255, 0.45);
+    font-size: 23px;
+    animation: float 7s infinite ease-in-out;
+    text-shadow: 0 0 12px #797cff;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(12deg);
+    }
+}
+
+#app {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 12px;
+}
+
+/* THIEP */
+.card {
+    width: min(90%, 390px);
+    padding: 35px 20px;
+    background: linear-gradient(145deg, #eee4d1, #c8b38b);
+    border: 5px double #80643d;
+    border-radius: 12px;
+    color: #422e24;
+    box-shadow: 0 0 35px rgba(133, 125, 255, .5);
+    cursor: pointer;
+    transition: .5s;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.card h1 {
+    font-family: cursive;
+    font-size: 36px;
+    color: #522b80;
+    margin: 15px 0;
+}
+
+.card p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.seal {
+    font-size: 48px;
+    margin: 12px;
+}
+
+/* BUTTON */
+button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: 1px solid #c6b5ff;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #5033a5, #2477bd);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #8b80ff;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #e3b74b;
+    color: #26304c;
+}
+
+/* CAY THONG */
+#treePage {
+    display: none;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.star {
+    font-size: 55px;
+    color: #ffdf69;
+    text-shadow: 0 0 25px gold;
+    animation: shine 1.5s infinite alternate;
+}
+
+@keyframes shine {
+    from { transform: scale(1); }
+    to { transform: scale(1.18); }
+}
+
+.tree {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.48;
+}
+
+.tree-line {
+    color: #baffc9;
+    font-family: Georgia, serif;
+    font-size: clamp(14px, 3.8vw, 22px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #40e68a;
+    white-space: nowrap;
+    animation: light 2s infinite alternate;
+}
+
+.tree-line:nth-child(odd) {
+    color: #f4d77b;
+}
+
+@keyframes light {
+    from { text-shadow: 0 0 5px #8b80ff; }
+    to { text-shadow: 0 0 17px #fff0a0; }
+}
+
+/* BONG BIDA */
+.balls {
+    font-size: 25px;
+    margin: 12px 0;
+    letter-spacing: 8px;
+    animation: shine 2s infinite alternate;
+}
+
+/* GOC CAY */
+.trunk {
+    width: 75px;
+    height: 75px;
+    margin-top: 8px;
+    background: repeating-linear-gradient(
+        90deg,
+        #603819,
+        #a66b35 12px,
+        #754322 22px
+    );
+    border: 3px solid #d29b5d;
+    border-radius: 5px;
+    box-shadow: 0 0 15px #a16b37;
+}
+
+.tree-title {
+    font-family: cursive;
+    color: #ffdf8a;
+    font-size: 27px;
+    margin: 15px 0;
+    text-shadow: 0 0 12px gold;
+}
+
+/* LOI CHUC */
+#wish {
+    display: none;
+    width: min(90%, 430px);
+    margin-top: 25px;
+    padding: 25px;
+    border: 2px solid #a99aff;
+    border-radius: 15px;
+    background: rgba(22, 24, 62, .97);
+    box-shadow: 0 0 25px #8178ff;
+    animation: appear 1s ease;
+}
+
+#wish h2 {
+    color: #ffdf83;
+    font-family: cursive;
+    font-size: 29px;
+    margin-bottom: 18px;
+}
+
+#wish p {
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.footer {
+    color: #b8c4ff;
+    margin-top: 20px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="gaming" id="gaming"></div>
+
+<div id="app">
+
+    <!-- THIEP BAN DAU -->
+    <div class="card" id="cover" onclick="openTree()">
+
+        <div class="seal">🎄🎱</div>
+
+        <p>✨ CHRISTMAS GIFT FOR MY BRO ✨</p>
+
+        <h1>Lục Tuấn Hào</h1>
+
+        <p>
+            Gửi thằng bạn chí cốt,<br>
+            chuyên gia game thủ và cơ thủ tương lai!
+        </p>
+
+        <div class="seal">🎮</div>
+
+        <p><i>Bấm vào đây để nhận quà nhé bro!</i></p>
+
+    </div>
+
+    <!-- CAY THONG -->
+    <div id="treePage">
+
+        <div class="tree-title">
+            Merry Christmas Bro!
+        </div>
+
+        <div class="star">★</div>
+
+        <div class="tree" id="tree"></div>
+
+        <div class="balls">
+            🎱 🔴 🟡 🎮
+        </div>
+
+        <p style="margin-top:10px;color:#f5d994;">
+            🎮 Gaming Christmas 🎱
+        </p>
+
+        <button onclick="showWish()">
+            💌 Mở lời chúc dành cho bro
+        </button>
+
+        <div id="wish">
+
+            <h2>Dear Lục Tuấn Hào! 🎄</h2>
+
+            <p>
+                Merry Christmas thằng bạn! 😂
+                <br><br>
+
+                Chúc mày Noel vui vẻ, ăn ngon ngủ kỹ,
+                tiền vô như nước, may mắn đầy nhà.
+                <br><br>
+
+                Chúc mày chơi game trận nào cũng thắng,
+                rank lên vù vù, đồng đội không báo,
+                mạng không lag và đặc biệt là
+                đừng có cay cú khi bị đối thủ cho ăn hành.
+                <br><br>
+
+                Còn bida thì chúc mày cơ nào cũng chuẩn,
+                bi nào cũng vào lỗ,
+                đánh một phát là đối thủ chỉ biết đứng nhìn.
+                Nhưng nhớ đừng tự tin quá,
+                kẻo đánh trượt lại đổ tại bàn nha! 😂
+                <br><br>
+
+                Mong năm mới mày bớt báo,
+                bớt lười, bớt thức khuya
+                và kiếm được nhiều thành tích xịn hơn.
+                <br><br>
+
+                Cuối cùng, chúc tình bạn của hai thằng
+                vẫn bền như keo 502,
+                dù có lúc cãi nhau như chó với mèo
+                thì vẫn là anh em tốt!
+                <br><br>
+
+                Chúc mày một mùa Noel thật đáng nhớ.
+                Merry Christmas, bro! ❤️
+            </p>
+
+            <div style="font-size:30px;margin-top:15px;">
+                🎄 🎮 🎱 ⭐
+            </div>
+
+        </div>
+
+        <div class="footer">
+            GAME • BILLIARDS • FRIENDSHIP • CHRISTMAS
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// BACKGROUND GAME VA BIDA
+let gamingItems = [
+    "🎮", "🎱", "8 BALL", "PLAYER 1",
+    "LEVEL UP", "WIN", "🎯", "GG",
+    "🎮", "★", "BILLIARDS", "🎱",
+    "NOOB", "PRO PLAYER"
+];
+
+let bg = document.getElementById("gaming");
+
+for (let i = 0; i < 35; i++) {
+
+    let f = document.createElement("div");
+
+    f.className = "formula";
+    f.innerText = gamingItems[i % gamingItems.length];
+
+    f.style.left = Math.random() * 95 + "%";
+    f.style.top = Math.random() * 95 + "%";
+    f.style.animationDelay = Math.random() * 5 + "s";
+
+    bg.appendChild(f);
+}
+
+// TEN XEP THANH CAY THONG
+let nameLines = [
+    "l",
+    "lu",
+    "luc",
+    "luc t",
+    "luc tu",
+    "luc tua",
+    "luc tuan",
+    "luc tuan h",
+    "luc tuan ha",
+    "luc tuan hao"
+];
+
+let tree = document.getElementById("tree");
+
+nameLines.forEach(function(line) {
+
+    let div = document.createElement("div");
+
+    div.className = "tree-line";
+    div.innerText = line;
+
+    tree.appendChild(div);
+
+});
+
+// GOC CAY GO
+let trunk = document.createElement("div");
+trunk.className = "trunk";
+tree.appendChild(trunk);
+
+// MO CAY THONG
+function openTree() {
+
+    document.getElementById("cover").style.display = "none";
+
+    document.getElementById("treePage").style.display = "block";
+
+}
+
+// MO LOI CHUC
+function showWish() {
+
+    let wish = document.getElementById("wish");
+
+    if (wish.style.display === "block") {
+        wish.style.display = "none";
+    } else {
+        wish.style.display = "block";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
