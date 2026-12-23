@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas - Quang Minh</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: radial-gradient(circle at center, #123c46, #061c2b 75%);
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Nen hoa hoc */
+.chemistry {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.formula {
+    position: absolute;
+    color: rgba(116, 230, 205, 0.24);
+    font-size: 19px;
+    animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(8deg); }
+}
+
+#app {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 12px;
+}
+
+/* Thiệp */
+.card {
+    width: min(90%, 390px);
+    padding: 35px 20px;
+    background: linear-gradient(145deg, #f4e6c7, #d6b987);
+    border: 5px double #9b713f;
+    border-radius: 12px;
+    color: #55371d;
+    box-shadow: 0 0 35px rgba(255, 214, 133, .4);
+    cursor: pointer;
+    transition: .5s;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.card h1 {
+    font-family: cursive;
+    font-size: 35px;
+    color: #8b1e26;
+    margin: 15px 0;
+}
+
+.card p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.seal {
+    font-size: 55px;
+    margin: 12px;
+}
+
+/* Nut */
+button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: 1px solid #f8d68b;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #a51e2d, #d34b43);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #e6b85c;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #e3a83c;
+    color: #263c32;
+}
+
+/* Cay thong */
+#treePage {
+    display: none;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.star {
+    font-size: 55px;
+    color: #ffdf69;
+    text-shadow: 0 0 25px gold;
+    animation: shine 1.5s infinite alternate;
+}
+
+@keyframes shine {
+    from { transform: scale(1); }
+    to { transform: scale(1.18); }
+}
+
+.tree {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.48;
+}
+
+.tree-line {
+    color: #baffc9;
+    font-family: Georgia, serif;
+    font-size: clamp(14px, 3.8vw, 22px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #40e68a;
+    white-space: nowrap;
+    animation: light 2s infinite alternate;
+}
+
+.tree-line:nth-child(odd) {
+    color: #f4d77b;
+}
+
+@keyframes light {
+    from { text-shadow: 0 0 5px #5cffad; }
+    to { text-shadow: 0 0 17px #fff0a0; }
+}
+
+.trunk {
+    width: 75px;
+    height: 75px;
+    margin-top: 8px;
+    background: repeating-linear-gradient(
+        90deg,
+        #603819,
+        #a66b35 12px,
+        #754322 22px
+    );
+    border: 3px solid #d29b5d;
+    border-radius: 5px;
+    box-shadow: 0 0 15px #a16b37;
+}
+
+.tree-title {
+    font-family: cursive;
+    color: #ffdf8a;
+    font-size: 27px;
+    margin: 15px 0;
+    text-shadow: 0 0 12px gold;
+}
+
+/* Loi chuc */
+#wish {
+    display: none;
+    width: min(90%, 430px);
+    margin-top: 25px;
+    padding: 25px;
+    border: 2px solid #e8c77d;
+    border-radius: 15px;
+    background: rgba(12, 47, 48, .95);
+    box-shadow: 0 0 25px #d7b85f;
+    animation: appear 1s ease;
+}
+
+#wish h2 {
+    color: #ffdf83;
+    font-family: cursive;
+    font-size: 29px;
+    margin-bottom: 18px;
+}
+
+#wish p {
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.chem-footer {
+    color: #a9d9d0;
+    margin-top: 20px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chemistry" id="chemistry"></div>
+
+<div id="app">
+
+    <!-- THIEP BAN DAU -->
+    <div class="card" id="cover" onclick="openTree()">
+        <div class="seal">🎄</div>
+        <p>✨ A SPECIAL CHRISTMAS GIFT ✨</p>
+        <h1>Dear Quang Minh</h1>
+        <p>
+            Một món quà nhỏ dành tặng<br>
+            người bạn đặc biệt!
+        </p>
+        <div class="seal">💌</div>
+        <p><i>Click vào thiệp để mở nhé!</i></p>
+    </div>
+
+    <!-- CAY THONG -->
+    <div id="treePage">
+
+        <div class="tree-title">
+            Merry Christmas!
+        </div>
+
+        <div class="star">★</div>
+
+        <div class="tree" id="tree"></div>
+
+        <p style="margin-top:20px;color:#f5d994;">
+            🎄 Made with chemistry & love 🎄
+        </p>
+
+        <button onclick="showWish()">
+            💌 Mở lời chúc Giáng Sinh
+        </button>
+
+        <div id="wish">
+            <h2>Dear Quang Minh! 🎄</h2>
+
+            <p>
+                Chúc ông có một mùa Giáng Sinh thật vui vẻ,
+                ấm áp và tràn ngập những điều tốt đẹp! 
+                <br><br>
+
+                Mong rằng trên hành trình chinh phục HSG Hóa,
+                mọi phản ứng đều diễn ra thuận lợi,
+                mọi phương trình đều cân bằng,
+                mọi bài toán đều tìm được đáp án
+                và mọi kiến thức đều được ghi nhớ thật lâu.
+                <br><br>
+
+                Chúc ông luôn giữ vững niềm đam mê,
+                bình tĩnh trước những câu hỏi khó
+                và tự tin chinh phục những mục tiêu lớn.
+                <br><br>
+
+                Mong rằng thành công sẽ là kết quả
+                của những ngày tháng nỗ lực không ngừng.
+                <br><br>
+
+                Merry Christmas! 
+                Chúc ông sớm có một mùa HSG Hóa thật rực rỡ! 🧪✨
+            </p>
+
+            <div style="font-size:30px;margin-top:15px;">
+                🎄 🧪 ⭐
+            </div>
+        </div>
+
+        <div class="chem-footer">
+            H₂O • CO₂ • NaCl • H₂SO₄ • Chemistry Christmas
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Tao cac cong thuc hoa hoc tren nen
+let formulas = [
+    "H₂O", "CO₂", "NaCl", "H₂SO₄",
+    "C₆H₁₂O₆", "O₂", "NH₃", "CH₄",
+    "Fe₂O₃", "CaCO₃", "HCl", "NaOH"
+];
+
+let bg = document.getElementById("chemistry");
+
+for (let i = 0; i < 25; i++) {
+    let f = document.createElement("div");
+    f.className = "formula";
+    f.innerText = formulas[i % formulas.length];
+    f.style.left = Math.random() * 95 + "%";
+    f.style.top = Math.random() * 95 + "%";
+    f.style.animationDelay = Math.random() * 5 + "s";
+    bg.appendChild(f);
+}
+
+// Ten xep thanh cay thong
+let nameLines = [
+    "n",
+    "ng",
+    "ngu",
+    "nguy",
+    "nguye",
+    "nguyen",
+    "nguyen l",
+    "nguyen le",
+    "nguyen le q",
+    "nguyen le qu",
+    "nguyen le qua",
+    "nguyen le quan",
+    "nguyen le quang",
+    "nguyen le quang m",
+    "nguyen le quang mi",
+    "nguyen le quang min",
+    "nguyen le quang minh"
+];
+
+let tree = document.getElementById("tree");
+
+nameLines.forEach(function(line) {
+    let div = document.createElement("div");
+    div.className = "tree-line";
+    div.innerText = line;
+    tree.appendChild(div);
+});
+
+// Mo cay thong
+function openTree() {
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("treePage").style.display = "block";
+}
+
+// Mo loi chuc
+function showWish() {
+    let wish = document.getElementById("wish");
+
+    if (wish.style.display === "block") {
+        wish.style.display = "none";
+    } else {
+        wish.style.display = "block";
+    }
+}
+
+</script>
+
+</body>
+</html>
