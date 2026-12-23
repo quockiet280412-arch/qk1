@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Love Letter 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #fff0f3;
+    font-family: Georgia, serif;
+    color: #a64d68;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #ffe1e9, transparent 40%),
+        radial-gradient(circle at 80% 80%, #ffd0dc, transparent 40%),
+        #fff5f5;
+    z-index: -1;
+}
+
+.heart-fall {
+    position: absolute;
+    color: #f29bb3;
+    opacity: .65;
+    animation: falling linear infinite;
+}
+
+@keyframes falling {
+    0% {
+        transform: translateY(-30px) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: .8; }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAN HINH */
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 15px;
+}
+
+/* PHONG BI */
+#envelopePage {
+    text-align: center;
+}
+
+.envelope {
+    width: 220px;
+    height: 145px;
+    background: #ffb8c9;
+    border: 3px solid #d87891;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 10px 25px #dba0af;
+    transition: .4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.envelope:hover {
+    transform: scale(1.07);
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    border-left: 107px solid transparent;
+    border-right: 107px solid transparent;
+    border-top: 78px solid #ed91a9;
+    z-index: 2;
+}
+
+.envelope:after {
+    content: "♥";
+    position: absolute;
+    font-size: 30px;
+    color: #e94f78;
+    z-index: 3;
+}
+
+.envelope-text {
+    margin-top: 35px;
+    font-family: cursive;
+    font-size: 22px;
+    color: #a34d68;
+}
+
+.small-text {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #bb8291;
+}
+
+/* HOP THU */
+#letterPage {
+    display: none;
+}
+
+.letter {
+    width: min(90vw, 390px);
+    padding: 20px;
+    background: #fff8fa;
+    border: 2px solid #e68da5;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #dba1b3;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-top {
+    background: #f6bdcc;
+    padding: 10px;
+    text-align: left;
+    font-weight: bold;
+    color: #a34d68;
+    border-radius: 5px;
+}
+
+.pixel-heart {
+    font-size: 75px;
+    margin: 20px 0;
+    animation: beat 1s infinite;
+    text-shadow: 0 0 15px #ff8da8;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.15); }
+}
+
+.letter h2 {
+    font-size: 19px;
+    margin: 12px 0;
+    color: #a64d68;
+}
+
+.letter p {
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 25px;
+    border: 2px solid #e78da5;
+    background: #f8c4d2;
+    color: #9b4961;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #ed91aa;
+    color: white;
+}
+
+/* HEART PARTICLE */
+#heartPage {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #3b172c, #160d20);
+    overflow: hidden;
+    text-align: center;
+}
+
+#heartCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.heart-hint {
+    position: absolute;
+    top: 12%;
+    width: 100%;
+    color: #ffd0df;
+    font-family: cursive;
+    font-size: 21px;
+    pointer-events: none;
+    text-shadow: 0 0 15px #ff719f;
+}
+
+.hint-bottom {
+    position: absolute;
+    bottom: 10%;
+    width: 100%;
+    color: #ffc6d9;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* LOI CHUC */
+#wish {
+    display: none;
+    position: absolute;
+    z-index: 5;
+    width: min(88%, 420px);
+    padding: 28px 20px;
+    background: rgba(255, 237, 244, .97);
+    border: 3px double #e77b9c;
+    border-radius: 15px;
+    color: #a04463;
+    box-shadow: 0 0 40px #ff9bb9;
+    animation: appear 1s ease;
+}
+
+#wish h2 {
+    font-family: cursive;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+#wish p {
+    font-size: 16px;
+    line-height: 2;
+}
+
+.signature {
+    font-family: cursive;
+    margin-top: 20px;
+    font-size: 21px;
+    color: #df6689;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<!-- MAN HINH PHONG BI -->
+<div class="page" id="envelopePage">
+
+    <div class="envelope" onclick="openLetter()"></div>
+
+    <div class="envelope-text">
+        A Christmas Letter 💌
+    </div>
+
+    <div class="small-text">
+        ♡ Có một món quà nhỏ dành cho bạn ♡
+        <br><br>
+        Click vào phong bì để mở nhé!
+    </div>
+
+</div>
+
+
+<!-- MAN HINH YES NO -->
+<div class="page" id="letterPage">
+
+    <div class="letter">
+
+        <div class="letter-top">
+            LOVE 💗
+        </div>
+
+        <div style="font-size:12px;margin-top:12px;">
+            ♡ ♡ ♡ ♡ ♡
+        </div>
+
+        <h2>
+            Merry Christmas! 🎄
+            <br>
+            Bạn có muốn nhận một món quà không?
+        </h2>
+
+        <div class="pixel-heart">
+            💗
+        </div>
+
+        <p>
+            I have something special for you...
+        </p>
+
+        <div class="buttons">
+
+            <button onclick="sayYes()">
+                YES 💗
+            </button>
+
+            <button id="noBtn" onmouseover="moveNo()"
+            onclick="moveNo()">
+                NO
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TRAI TIM HAT -->
+<div id="heartPage">
+
+    <div class="heart-hint">
+        ✨ A HEART FOR YOU ✨
+    </div>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <div class="hint-bottom">
+        Click vào trái tim để nhận lời chúc nhé! 💗
+    </div>
+
+    <!-- LOI CHUC -->
+    <div id="wish">
+
+        <h2>Merry Christmas! 🎄💗</h2>
+
+        <p>
+            chúc công chúa của tui noel vui vẻ ,
+            đạt được nhiều niềm vui,luôn xinh đẹp
+            và luôn thành công trog cuộc sống nhennn,
+            <br><br>
+            (nhớ tới tui nữaaaaaaaaa) 💗
+        </p>
+
+        <div class="signature">
+            With love ♡
+        </div>
+
+        <div style="font-size:30px;margin-top:15px;">
+            🎄 💗 🎁
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* TAO TRAI TIM ROI */
+let bg = document.getElementById("background");
+
+for (let i = 0; i < 35; i++) {
+
+    let h = document.createElement("div");
+
+    h.className = "heart-fall";
+    h.innerText = "♥";
+
+    h.style.left = Math.random() * 100 + "%";
+    h.style.animationDuration = (5 + Math.random() * 8) + "s";
+    h.style.animationDelay = Math.random() * 8 + "s";
+    h.style.fontSize = (10 + Math.random() * 15) + "px";
+
+    bg.appendChild(h);
+
+}
+
+/* MO PHONG BI */
+function openLetter() {
+
+    document.getElementById("envelopePage").style.display = "none";
+
+    document.getElementById("letterPage").style.display = "flex";
+
+}
+
+/* NUT NO NE */
+function moveNo() {
+
+    let btn = document.getElementById("noBtn");
+
+    btn.style.position = "relative";
+
+    let x = Math.random() * 100 - 50;
+    let y = Math.random() * 70 - 35;
+
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+
+}
+
+/* KHI BAM YES */
+function sayYes() {
+
+    document.getElementById("letterPage").style.display = "none";
+
+    document.getElementById("heartPage").style.display = "block";
+
+    startHeart();
+
+}
+
+
+/* VE TRAI TIM BANG HAT */
+let canvas = document.getElementById("heartCanvas");
+let ctx = canvas.getContext("2d");
+
+let particles = [];
+let heartReady = false;
+
+function startHeart() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    particles = [];
+
+    let scale = Math.min(
+        canvas.width / 38,
+        canvas.height / 42
+    );
+
+    let cx = canvas.width / 2;
+    let cy = canvas.height / 2;
+
+    for (let t = 0; t < Math.PI * 2; t += 0.035) {
+
+        let x = 16 * Math.pow(Math.sin(t), 3);
+
+        let y = 13 * Math.cos(t)
+              - 5 * Math.cos(2*t)
+              - 2 * Math.cos(3*t)
+              - Math.cos(4*t);
+
+        let px = cx + x * scale;
+        let py = cy - y * scale;
+
+        particles.push({
+
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+
+            targetX: px,
+            targetY: py,
+
+            size: Math.random() * 2.5 + 1,
+
+            speed: Math.random() * 0.04 + 0.015,
+
+            color: [
+                "#ff477e",
+                "#ff85a1",
+                "#ffb6c9",
+                "#ffffff",
+                "#ffccdf"
+            ][Math.floor(Math.random() * 5)]
+
+        });
+
+    }
+
+    heartReady = true;
+
+    animateHeart();
+
+}
+
+/* HIEU UNG HAT BAY */
+function animateHeart() {
+
+    if (!heartReady) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+
+        p.x += (p.targetX - p.x) * p.speed;
+        p.y += (p.targetY - p.y) * p.speed;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+        ctx.fillStyle = p.color;
+
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = p.color;
+
+        ctx.fill();
+
+    });
+
+    requestAnimationFrame(animateHeart);
+
+}
+
+
+/* BAM VAO TRAI TIM */
+canvas.addEventListener("click", function(e) {
+
+    let cx = canvas.width / 2;
+    let cy = canvas.height / 2;
+
+    let dx = e.clientX - cx;
+    let dy = e.clientY - cy;
+
+    let scale = Math.min(
+        canvas.width / 38,
+        canvas.height / 42
+    );
+
+    let distance = Math.sqrt(dx * dx + dy * dy);
+
+    if (distance < scale * 18) {
+
+        document.getElementById("wish").style.display = "block";
+
+    }
+
+});
+
+
+/* THAY DOI KICH THUOC */
+window.addEventListener("resize", function() {
+
+    if (document.getElementById("heartPage").style.display === "block") {
+        startHeart();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
